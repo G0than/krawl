@@ -58,10 +58,10 @@ const blocked = (url, rules) => rules.some((r) => url.pathname.startsWith(r));
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function parsePage(html, base) {
   const pick = (re) => { const m = html.match(re); return m ? decode(m[1].trim()) : ""; };
-  const title = pick(/<title[^>]*>([^<]*)<\/title>/i);
+  const title = pick(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const metaDesc = pick(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)
     || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
-  const h1 = [...html.matchAll(/<h1[^>]*>(.*?)<\/h1>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  const h1 = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
   const links = [...html.matchAll(/<a\s[^>]*href=["']([^"']+)["']/gi)].map((m) => m[1]);
   const images = [...html.matchAll(/<img\s[^>]*>/gi)].map((m) => {
     const tag = m[0];
