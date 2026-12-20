@@ -1,0 +1,4 @@
+node_modules/
+krawl-out/
+krawl-test-out/
+*.log
